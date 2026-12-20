@@ -49,14 +49,11 @@ body {
     background: #222222;
 }
 
-/* PERFIL */
-
-.perfil {
-    margin-top: 32px;
-}
+/* TÍTULOS DAS SEÇÕES (perfil, experiência e formação usam o mesmo estilo) */
 
 .perfil h2,
-.experiencia h2 {
+.experiencia h2,
+.formacao h2 {
     margin: 0;
     color: #172638;
     font-size: 16px;
@@ -64,9 +61,14 @@ body {
     font-weight: 700;
 }
 
+/* PERFIL */
+
+.perfil {
+    margin-top: 32px;
+}
+
 .perfil p {
     margin: 11px 0 0;
-    width: 100%;
     font-size: 10.2px;
     line-height: 14px;
     text-align: justify;
@@ -86,12 +88,12 @@ body {
     min-width: 0;
 }
 
-/* COLUNA ESQUERDA */
+/* CONTATO */
 
 .caixa.contato {
     width: 233px;
-    height: 210px;
-    padding: 13px 27px 10px;
+    /* altura automática: cabe qualquer quantidade de itens */
+    padding: 13px 18px 14px;
     background: #dedede;
 }
 
@@ -106,9 +108,8 @@ body {
 .contato-item {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-    white-space: nowrap;
+    gap: 9px;
+    margin-bottom: 9px;
     color: #111111;
     font-size: 9.4px;
     line-height: 13px;
@@ -118,7 +119,21 @@ body {
     margin-bottom: 0;
 }
 
+.contato-item a,
+.contato-item span:not(.icone) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
 
+.contato-item a {
+    color: #111111;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.contato-item a:hover {
+    color: #263d56;
+}
 
 .icone {
     display: flex;
@@ -141,14 +156,18 @@ body {
     stroke-linejoin: round;
 }
 
-.icone svg path:first-child {
-    fill: none;
+/* ícones preenchidos (GitHub) */
+.icone svg.icone-cheio {
+    width: 13px;
+    height: 13px;
+    fill: #ffffff;
+    stroke: none;
 }
 
 /* CERTIFICAÇÕES / HABILIDADES */
 
 .secao-lateral {
-    margin-top: 41px;
+    margin-top: 32px;
 }
 
 .titulo-lateral {
@@ -166,15 +185,14 @@ body {
 
 .lista-certificacoes {
     list-style: none;
-    margin: 20px 0 0;
+    margin: 16px 0 0;
     padding: 0;
 }
 
 .lista-certificacoes li {
     position: relative;
-    width: 225px;
     min-height: 24px;
-    margin-bottom: 9px;
+    margin-bottom: 8px;
     padding: 6px 7px 5px 20px;
     border-radius: 5px;
     background: #f5f0f0;
@@ -197,39 +215,32 @@ body {
 
 .tags {
     display: flex;
-    gap: 11px;
-    margin-top: 23px;
-    padding-left: 7px;
+    flex-wrap: wrap;            /* as tags quebram linha em vez de invadir a outra coluna */
+    gap: 8px;
+    margin-top: 16px;
 }
 
 .tags span {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 19px;
+    height: 20px;
     padding: 0 9px;
     background: #e0e0e0;
     border-radius: 2px;
     color: #222222;
     font-size: 10px;
-    line-height: 19px;
+    line-height: 20px;
+    white-space: nowrap;        /* "Power BI" fica em uma linha só */
 }
 
 /* EXPERIÊNCIA */
-
-.experiencia h2 {
-    font-size: 16px;
-}
 
 .experiencia > .linha {
     margin-top: 20px;
 }
 
 .experiencia-item {
-    margin-top: 17px;
-}
-
-.experiencia-item + .experiencia-item {
     margin-top: 17px;
 }
 
@@ -271,14 +282,6 @@ body {
     margin-top: 31px;
 }
 
-.formacao h2 {
-    margin: 0;
-    color: #172638;
-    font-size: 16px;
-    line-height: 19px;
-    font-weight: 700;
-}
-
 .formacao > .linha {
     margin-top: 20px;
 }
@@ -287,19 +290,11 @@ body {
     margin-top: 17px;
 }
 
-.formacao-item + .formacao-item {
-    margin-top: 18px;
-}
-
-.formacao-item h3 {
-    font-size: 15.5px;
-}
-
 .formacao-item .instituicao {
     margin-top: 4px;
 }
 
-/* IMPRESSÃO */
+/* IMPRESSÃO / PDF */
 
 @page {
     size: A4;
@@ -310,10 +305,19 @@ body {
     body {
         background: #ffffff;
     }
-   
+
     .curriculo {
-        margin: 0;
+        margin: 0 auto;         /* centralizado na folha */
+        border-radius: 0;
         box-shadow: none;
+    }
+
+    .botao-pdf {
+        display: none !important;   /* o botão não aparece no PDF */
+    }
+
+    .contato-item a {
+        text-decoration: none;
     }
 }
 
@@ -348,20 +352,11 @@ body {
         width: 100%;
     }
 
-    .lista-certificacoes li {
-        width: 100%;
-    }
-
-    .coluna-esquerda {
-        width: 100%;
-    }
-    
-
-    .coluna-direita {
-        width: 100%;
+    .contato-item {
+        font-size: 13px;
+        line-height: 17px;
     }
 }
-
 
 /* BOTÃO PARA SALVAR EM PDF */
 
